@@ -1,0 +1,113 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/public/css/register.css">
+<div class="container">
+    <h2 class="registerTitle">Come and Join Us!</h2>
+    <form class="container2" action="/register" method="POST">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <div id="usernameCheck"></div>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div>
+            <label for="password2">Confirm Password:</label>
+            <input type="password" id="password2" name="password2" required>
+            <div id="passWordCheck"></div>
+        </div>
+        <div>
+            <label for="realname">Real Name:</label>
+            <input type="text" id="realname" name="realname" required>
+        </div>
+        <div>
+            <label for="birthdate">Birthdate:</label>
+            <input type="date" id="birthdate" name="birthdate" required>
+        </div>
+        <div>
+            <label for="bio">Tell us more about yourself:</label>
+            <textarea id="bio" class="bio" name="bio" placeholder="Your bio..." required></textarea>
+        </div>
+        <div class="avatarPanel">
+                <p>Choose one you like as your avatar:</p>
+
+
+                <input type="radio" name="avatar" value="example.jpg" checked>
+                <img src="/public/avatars/example.jpg" class="avatar">
+
+                <input type="radio" name="avatar" value="example2.png">
+                <img src="/public/avatars/example2.png" class="avatar">
+
+                <input type="radio" name="avatar" value="example3.png">
+                <img src="/public/avatars/example3.png" class="avatar">
+
+                <input type="radio" name="avatar" value="example4.jpg">
+                <img src="/public/avatars/example4.jpg" class="avatar">
+
+ 
+                <input type="radio" name="avatar" value="example5.jpg">
+                <img src="/public/avatars/example5.jpg" class="avatar">
+
+        </div>
+        <div class="registerPanel">
+            <div>Decided? Then</div>
+        <button id="registerBtn">Register!</button>
+        </div>
+    </form>
+    <div class="loginBtn">
+        <div>Already have an account?</div>
+        <a href="/login">Login</a>
+        <div>and Have Fun!</div>
+    </div>
+</div>
+
+<hr>
+
+{{! --- Community Articles--- }}
+<div id="publicArticles">
+    <h2>Community Articles</h2>
+
+    <div class="sort-controls">
+        <span>Sort by: </span>
+        <button type="button" class="sort-btn" data-container="allArticlesList" data-sort="title">Title</button>
+        <button type="button" class="sort-btn" data-container="allArticlesList" data-sort="author">Author</button>
+        <button type="button" class="sort-btn" data-container="allArticlesList" data-sort="date">Date</button>
+    </div>
+
+    <div id="allArticlesList">
+        {{#each allArticles}}
+            <div class="article-card" 
+                 data-title="{{this.title}}" 
+                 data-author="{{this.author}}" 
+                 data-date="{{this.date}}">
+
+                <div class="likes-title">
+                    <h3 class="titles">{{this.title}}</h3>
+                    <div class="like-icon">
+                    👍 <span>
+                            {{#if this.totalLikes}}
+                                {{this.totalLikes}}
+                            {{else}}0
+                            {{/if}}
+                        </span>
+                    </div>
+                </div>
+
+                <div>Author: <strong>{{this.author}}</strong> | Date: {{this.date}}</div>
+                    <div class="content">{{{this.content}}}
+                        {{#if this.images}}
+                            <div class="image-gallery">
+                                {{#each this.images}}
+                                <img src="/public/images/{{this}}" class="images">
+                                {{/each}}
+                            </div>
+                        {{/if}}
+                    </div>
+            </div>
+                    {{else}}
+                    <p>No articles available yet.</p>
+        {{/each}}
+    </div>
+</div>
+<script src="/public/js/register.js"></script>

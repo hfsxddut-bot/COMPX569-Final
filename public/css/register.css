@@ -1,0 +1,173 @@
+body{
+    background-image:linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),url("/public/background-image/bgc-register.png"); 
+    background-size: cover;      
+}
+
+.registerTitle{
+    margin: 20px 0; 
+    text-align: center;
+}
+
+.bio{
+  width: 100%;       
+  min-height: 150px;
+  padding: 10px;    
+  box-sizing: border-box;
+}
+
+#registerBtn{
+  font-weight: bold;
+  font-size:medium;
+  background-color: rgb(255, 180, 17);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    width: 100%;
+}
+
+.container2{
+  font-weight: bold;
+  border: 3px solid rgb(253, 134, 36);
+  background-color: rgb(235, 235, 235);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.avatarPanel{
+  background-color: #ffffda;
+  border-radius: 10px;
+  padding: 0px 10px 10px 20px;
+  border: 2px dotted black;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;   
+  border-radius: 50%;  
+  border: 1px solid #ccc;
+}
+
+.registerPanel{
+    gap: 3px;
+    margin: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center; 
+    width: 100%;
+}
+
+.content{
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.loginBtn{
+  gap: 4px;
+  display: flex;
+  flex-direction: row;
+  margin: 5px;
+  background-color: #ffd67d;
+  border: 3px solid rgb(0, 0, 0);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.checkFailed{
+  color: #ff0000;
+}
+
+.checkSucceeded{
+  color: #09ff00;
+}
+
+.sort-controls{
+  background-color: #e8e8e8;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid black;
+}
+
+#publicArticles {
+    width: 100%;  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#allArticlesList {
+    display: flex;
+    flex-direction: column;
+    width: 100%;   
+    max-width: 800px;      
+    min-width: 350px;       
+    margin: 20px;
+    max-height: 100vh;   /* for limiting the space and prepare for the scroll*/
+    overflow-y: auto;
+    border: 5px dotted #000000; 
+    padding: 10px; 
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+hr{
+  height: 2px;
+  background-color: #000000;
+}
+
+.article-card{
+  background-color: azure;
+  border-radius: 20px;
+  max-height: 300px;     
+  overflow-y: auto;      
+  overflow-x: hidden;  
+  padding: 20px;   
+  margin: 20px 10px; 
+  border: 3px solid rgb(141, 141, 141);
+  flex-shrink: 0;
+}
+
+.images{
+  width:150px ;
+  margin-top: 5px; 
+  border-radius: 4px;
+}
+
+.likes-title{
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start;
+}
+
+.like-icon{
+  color: #666; 
+  font-size: 0.9em; 
+  background: #f9f9f9; 
+  padding: 4px 8px; 
+  border-radius: 4px;
+}
+
+.titles{
+  margin: 0;
+}
+
+ /* for most mobile devices*/
+@media screen and (max-width: 768px) {
+    /* place elements in Y-axis */
+    .registerPanel, .loginBtn {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+ /* cancel the scroll panel */
+    .article-card {
+        max-height: none; 
+    }
+
+ 
+}

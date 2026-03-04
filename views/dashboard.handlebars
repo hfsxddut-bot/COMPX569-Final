@@ -1,0 +1,229 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div class="container">
+<div class="user-info">
+    <h2>Welcome, {{username}} !!</h2>
+    <img src="{{avatar}}" alt="Avatar" width="100" id="userAvatar">
+    <p><strong>Full Name:</strong> {{realname}}</p>
+    <p><strong>Birthdate:</strong> {{birthdate}}</p>
+    <p><strong>Bio:</strong> {{bio}}</p>
+    <div class="accountControlPanel">
+        <button id="editBtn">Edit Info</button>
+        <button id="deleteAccount">Delete Account</button>
+        <form action="/logout" method="GET">
+            <button type="submit">Logout</button>
+        </form>
+    </div>    
+</div>
+
+
+<div id="editForm" style="display:none;">
+    <form id="accountForm">
+        <label>Name:</label>
+        <input type="text" id="editusername" name="username" value="{{username}}" placeholder="Username" >
+        <div class="username_check"></div>
+        <label>Real Name:</label>
+        <input type="text" name="realname" value="{{realname}}" placeholder="Full Name" >
+        <label>Birthdate:</label>
+        <input type="date" name="birthdate" value="{{birthdate}}">
+        <label>Bio:</label>
+        <textarea name="bio" placeholder="Bio" >{{bio}}</textarea>
+        <label>Password:</label>
+        <input type="password" class="password" name="password" placeholder="New password (leave blank to keep)" >
+        <label>Password check:</label>
+        <input type="password" class="password2" name="password2" placeholder="double check your password" >
+        <div class="password_check"></div>
+        <div id="avatars">
+
+            <input type="radio" name="avatar" value="example.jpg" checked>
+            <img src="/public/avatars/example.jpg" class="avatar">
+
+            <input type="radio" name="avatar" value="example2.png">
+            <img src="/public/avatars/example2.png" class="avatar">
+
+            <input type="radio" name="avatar" value="example3.png">
+            <img src="/public/avatars/example3.png" class="avatar">
+
+            <input type="radio" name="avatar" value="example4.jpg">
+            <img src="/public/avatars/example4.jpg" class="avatar">
+
+            <input type="radio" name="avatar" value="example5.jpg">
+            <img src="/public/avatars/example5.jpg" class="avatar">
+
+        </div>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+</div>
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+<form id="newArticleForm" enctype="multipart/form-data">
+    <div style="margin-bottom: 15px;">
+        <label for="title" class="title">Article Title</label>
+        <input type="text" name="title" id="articleTitleInput" placeholder="Enter your title here..." required>
+    </div>
+
+    <div id="editor-container"></div>
+    
+    <input type="hidden" name="content" id="quillContent">
+
+    <input type="file" name="image" multiple accept="image/*">
+
+    <button type="submit">Publish Article</button>
+</form>
+
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+<hr>
+
+<div id="myArticlesList">
+    <h2>My Articles</h2>
+    <div class="myArt">
+    {{#each myArticles}}
+        <div class="article-card" 
+            data-title="{{this.title}}" 
+            data-date="{{this.date}}"
+            data-author="{{this.author}}">
+            
+            <strong>{{this.title}}</strong> 
+            <span>| {{this.date}}</span>
+            <div class="article-content">
+                {{{this.content}}}
+            </div>
+                {{#if this.images}}
+                <div class="image-gallery">
+                        {{#each this.images}}
+                            <img src="/public/images/{{this}}" class="perImage">
+                        {{/each}}
+                </div>
+                {{/if}}
+                    <button class="editArticleBtn" data-id="{{this.id}}">Edit</button>
+                    <button class="deleteArticleBtn" data-id="{{this.id}}">Delete</button>
+                </div>
+    {{/each}}
+    </div>
+</div>
+
+<div id="allArticlesSection">
+    <h2>Community Articles</h2>
+    <div class="sortBy">
+        Sort by: 
+        <button type="button" class="sort-btn" data-container="allArticlesList" data-sort="title">Title</button>
+        <button type="button" class="sort-btn" data-container="allArticlesList" data-sort="date">Date</button>
+        <button type="button" class="sort-btn" data-container="allArticlesList" data-sort="author">Author</button>
+    </div>
+
+        <ul id="allArticlesList">
+            {{#each allArticles}}
+                <li class="article-card" 
+                    data-title="{{this.title}}" 
+                    data-date="{{this.date}}" 
+                    data-author="{{this.author}}">
+                    
+                    <div class="card-header">
+                        <strong>{{this.title}}</strong>
+                        <button class="like-btn {{#if this.hasLiked}}liked-active{{/if}}" data-id="{{this.id}}">
+                            👍 <span class="like-count">{{this.totalLikes}}</span>
+                        </button>
+                    </div>
+
+                    <div><small>Author: {{this.author}} | Date: {{this.date}}</small></div>
+                    <div class="article-body">{{{this.content}}}</div>
+                        {{#if this.images}}
+                            <div class="image-gallery">
+                            {{#each this.images}}
+                                <img src="/public/images/{{this}}" class="perImage">
+                            {{/each}}
+                            </div>
+                        {{/if}}
+                    {{! --- comments section --- }}
+                    <div class="comment-section" style="margin-top: 15px;">
+                        <button type="button" class="toggle-comments-btn" data-id="{{this.id}}">
+                            💬 Comments ({{this.commentCount}})
+                        </button>
+
+                        <div id="comment-container-{{this.id}}" class="comment-container" style="display:none;">
+                            
+                            <div class="comment-form">
+                                <input type="text" id="comment-input-{{this.id}}" placeholder="Write a comment...">
+                                <button type="button" class="post-comment-btn" data-id="{{this.id}}">Post</button>
+                            </div>
+
+                            <div class="comments-list" style="margin-top: 15px;">
+
+                                {{#each this.comments}} {{! --- Level 0 comment --- }}
+                                    <div class="comment-item">
+                                        <strong>{{this.user_names}}</strong>: {{this.comment_content}}
+                                        <span class="comment-date">| {{this.date}}</span>
+                                        <button type="button" class="show-reply-btn" data-comment-id="{{this.comment_id}}">Reply</button>
+                                        {{#if (or (eq @root.username this.user_names) (eq @root.username ../author))}}
+                                            <button type="button" class="delete-comment-btn" data-comment-id="{{this.comment_id}}">Delete</button>
+                                        {{/if}}
+                                    <div id="reply-box-{{this.comment_id}}" style="display:none;">
+                                        <input type="text" id="reply-input-{{this.comment_id}}" placeholder="Reply to {{this.user_names}}...">
+                                        <button type="button" class="send-reply-btn" data-article-id="{{../id}}" data-parent-id="{{this.comment_id}}">Send</button>
+                                    </div>
+
+                                    <div class="replies" style="margin-left: 20px;">
+
+                                        {{#each this.replies}} {{! --- Level 1 comment--- }}
+                                        <div class="reply-item">
+                                            <strong>{{this.user_names}}</strong>: {{this.comment_content}}
+                                            <span class="comment-date">| {{this.date}}</span>
+                                            <button type="button" class="show-reply-btn" data-comment-id="{{this.comment_id}}">Reply</button>
+                                            {{#if (or (eq @root.username this.user_names) (eq @root.username ../..author))}}
+                                            <button type="button" class="delete-comment-btn" data-comment-id="{{this.comment_id}}">Delete</button>
+                                            {{/if}}
+                                            <div id="reply-box-{{this.comment_id}}" style="display:none;">                      
+                                                <input type="text" id="reply-input-{{this.comment_id}}">
+                                                <button type="button" class="send-reply-btn" data-article-id="{{../../id}}" data-parent-id="{{this.comment_id}}">Send</button>
+                                            </div>
+
+                                            {{! --- Level 2 comment --- }}
+                                            <div class="replies-deep">
+                                                {{#each this.replies}} 
+                                                    <div class="reply-item-deep">
+                                                        <strong>{{this.user_names}}</strong>: {{this.comment_content}}
+                                                        <span class="comment-date">| {{this.date}}</span>
+                                                        {{#if (or (eq @root.username this.user_names) (eq @root.username ../../../../author))}}
+                                                        <button type="button" class="delete-comment-btn" data-comment-id="{{this.comment_id}}">Delete</button>
+                                                        {{/if}}
+                                                    </div>
+                                                {{/each}}
+                                            </div>
+
+                                        </div>
+                                        {{/each}}
+                                    </div>
+                                  </div>
+                                {{/each}}
+                            </div>
+                        </div>
+                    </div>
+                    </li>
+            {{/each}}
+        </ul>
+
+ {{! --- quill --- }}
+<div id="editArticleModal" style="display:none;">
+    <div id="frame">
+        <h3>Edit Article</h3>
+        <input type="text" id="editArticleTitleInput" placeholder="Title">
+        <div id="edit-image-manager" style="margin-bottom: 10px;">
+            <label>Current Images (click to remove):</label>
+            <div id="current-images-preview" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                </div>
+            <label>Add More Pictures:</label>
+            <input type="file" id="editImageInput" accept="image/*" multiple>
+        </div>
+        <div id="edit-editor-container"></div>
+        <div id="btn">
+            <button id="cancelEditBtn">Cancel</button>
+            <button id="saveEditBtn">Save Changes</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<script src="/public/js/dashboard.js"></script>
+<link rel="stylesheet" href="/public/css/dashboard.css">
